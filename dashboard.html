@@ -1,0 +1,40 @@
+!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2 class="logo">ResumeAI</h2>
+        <a href="/builder/heading">Heading</a>
+        <a href="/builder/education">Education</a>
+        <a href="/builder/experience">Experience</a>
+        <a href="/builder/skills">Skills</a>
+        <a href="/builder/summary">Summary</a>
+        <a href="/builder/finalize">Finalize</a>
+    </aside>
+
+    <main class="dashboard">
+        <div class="preview">Resume Preview Area</div>
+        <div class="stats">
+            <h3>Completion</h3>
+            <div class="progress-bar">
+                <div class="progress" style="width:40%">40%</div>
+            </div>
+            <ul>
+                <li>✔ Heading</li>
+                <li>✔ Education</li>
+                <li>✖ Experience</li>
+                <li>✖ Skills</li>
+            </ul>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>

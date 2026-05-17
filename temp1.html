@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .container {
+            display: flex;
+            min-height: calc(100vh - 100px);
+        }
+
+        .sidebar {
+            width: 320px;
+            background: white;
+            padding: 30px 20px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+        }
+
+        .filter-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9ff;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-option:hover {
+            border-color: #667eea;
+            background: #e8ebff;
+        }
+
+        .filter-option.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .filter-option input[type="radio"],
+        .filter-option input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .templates-grid {
+            flex: 1;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            align-content: start;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .template-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .template-preview {
+            height: 400px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ebff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+        }
+
+        .template-info {
+            padding: 20px;
+        }
+
+        .template-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .template-desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .template-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #555;
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.selected {
+            border-color: #333;
+            box-shadow: 0 0 0 2px white, 0 0 0 4px #333;
+        }
+
+        .select-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-templates {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .templates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-box h4 {
+            color: #e65100;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recommendation-box p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎨 Choose Your Perfect Template</h1>
+        <p>Select a template that matches your style and experience level</p>
+    </div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="recommendation-box">
+                <h4>💡 Recommendation</h4>
+                <p id="recommendationText">Based on your experience level, we recommend clean, single-column templates with photo options.</p>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">📸 Photo Option</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="radio" name="photo" value="all" checked>
+                        <span>All Templates</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="photo" value="with">
+                        <span>With Photo</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="photo" value="without">
+                        <span>Without Photo</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">📋 Layout Style</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="radio" name="columns" value="all" checked>
+                        <span>All Layouts</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="columns" value="1">
+                        <span>Single Column</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="columns" value="2">
+                        <span>Two Columns</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-title">🎯 Design Style</div>
+                <div class="filter-options">
+                    <label class="filter-option">
+                        <input type="checkbox" name="style" value="professional" checked>
+                        <span>Professional</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="style" value="modern">
+                        <span>Modern</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="style" value="creative">
+                        <span>Creative</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" name="style" value="minimal">
+                        <span>Minimal</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <main class="templates-grid" id="templatesGrid">
+            <!-- Template 1 -->
+            <div class="template-card" data-template="1" data-photo="with" data-columns="1" data-style="professional">
+                <div class="template-preview">📄</div>
+                <div class="template-info">
+                    <div class="template-name">Professional Classic</div>
+                    <div class="template-desc">Clean single-column layout with photo section, perfect for traditional industries</div>
+                    <div class="template-tags">
+                        <span class="tag">With Photo</span>
+                        <span class="tag">1 Column</span>
+                        <span class="tag">Professional</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #2c3e50;" data-color="#2c3e50"></div>
+                        <div class="color-option" style="background: #667eea;" data-color="#667eea"></div>
+                        <div class="color-option" style="background: #34495e;" data-color="#34495e"></div>
+                        <div class="color-option" style="background: #16a085;" data-color="#16a085"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(1)">Use This Template</button>
+                </div>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="template-card" data-template="2" data-photo="without" data-columns="1" data-style="modern">
+                <div class="template-preview">📋</div>
+                <div class="template-info">
+                    <div class="template-name">Modern Minimal</div>
+                    <div class="template-desc">Contemporary design without photo, ideal for tech and creative roles</div>
+                    <div class="template-tags">
+                        <span class="tag">No Photo</span>
+                        <span class="tag">1 Column</span>
+                        <span class="tag">Modern</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #667eea;" data-color="#667eea"></div>
+                        <div class="color-option" style="background: #f093fb;" data-color="#f093fb"></div>
+                        <div class="color-option" style="background: #4facfe;" data-color="#4facfe"></div>
+                        <div class="color-option" style="background: #43e97b;" data-color="#43e97b"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(2)">Use This Template</button>
+                </div>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="template-card" data-template="3" data-photo="with" data-columns="2" data-style="professional">
+                <div class="template-preview">📑</div>
+                <div class="template-info">
+                    <div class="template-name">Executive Two-Column</div>
+                    <div class="template-desc">Two-column layout with photo, perfect for senior positions</div>
+                    <div class="template-tags">
+                        <span class="tag">With Photo</span>
+                        <span class="tag">2 Columns</span>
+                        <span class="tag">Professional</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #34495e;" data-color="#34495e"></div>
+                        <div class="color-option" style="background: #2c3e50;" data-color="#2c3e50"></div>
+                        <div class="color-option" style="background: #1abc9c;" data-color="#1abc9c"></div>
+                        <div class="color-option" style="background: #3498db;" data-color="#3498db"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(3)">Use This Template</button>
+                </div>
+            </div>
+
+            <!-- Template 4 -->
+            <div class="template-card" data-template="4" data-photo="without" data-columns="2" data-style="creative">
+                <div class="template-preview">🎨</div>
+                <div class="template-info">
+                    <div class="template-name">Creative Bold</div>
+                    <div class="template-desc">Bold two-column design for creative professionals</div>
+                    <div class="template-tags">
+                        <span class="tag">No Photo</span>
+                        <span class="tag">2 Columns</span>
+                        <span class="tag">Creative</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #e74c3c;" data-color="#e74c3c"></div>
+                        <div class="color-option" style="background: #9b59b6;" data-color="#9b59b6"></div>
+                        <div class="color-option" style="background: #f39c12;" data-color="#f39c12"></div>
+                        <div class="color-option" style="background: #16a085;" data-color="#16a085"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(4)">Use This Template</button>
+                </div>
+            </div>
+
+            <!-- Template 5 -->
+            <div class="template-card" data-template="5" data-photo="with" data-columns="1" data-style="minimal">
+                <div class="template-preview">📃</div>
+                <div class="template-info">
+                    <div class="template-name">Student Friendly</div>
+                    <div class="template-desc">Simple layout perfect for students and entry-level positions</div>
+                    <div class="template-tags">
+                        <span class="tag">With Photo</span>
+                        <span class="tag">1 Column</span>
+                        <span class="tag">Minimal</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #3498db;" data-color="#3498db"></div>
+                        <div class="color-option" style="background: #1abc9c;" data-color="#1abc9c"></div>
+                        <div class="color-option" style="background: #9b59b6;" data-color="#9b59b6"></div>
+                        <div class="color-option" style="background: #e67e22;" data-color="#e67e22"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(5)">Use This Template</button>
+                </div>
+            </div>
+
+            <!-- Template 6 -->
+            <div class="template-card" data-template="6" data-photo="without" data-columns="2" data-style="modern">
+                <div class="template-preview">💼</div>
+                <div class="template-info">
+                    <div class="template-name">Corporate Pro</div>
+                    <div class="template-desc">Sophisticated two-column design for experienced professionals</div>
+                    <div class="template-tags">
+                        <span class="tag">No Photo</span>
+                        <span class="tag">2 Columns</span>
+                        <span class="tag">Modern</span>
+                    </div>
+                    <div class="color-palette">
+                        <div class="color-option selected" style="background: #2c3e50;" data-color="#2c3e50"></div>
+                        <div class="color-option" style="background: #34495e;" data-color="#34495e"></div>
+                        <div class="color-option" style="background: #7f8c8d;" data-color="#7f8c8d"></div>
+                        <div class="color-option" style="background: #95a5a6;" data-color="#95a5a6"></div>
+                    </div>
+                    <button class="select-button" onclick="selectTemplate(6)">Use This Template</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let selectedColors = {};
+
+        // Color palette selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const card = this.closest('.template-card');
+                const template = card.dataset.template;
+                
+                card.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                selectedColors[template] = this.dataset.color;
+            });
+        });
+
+        // Filter functionality
+        function filterTemplates() {
+            const photoFilter = document.querySelector('input[name="photo"]:checked').value;
+            const columnsFilter = document.querySelector('input[name="columns"]:checked').value;
+            const styleFilters = Array.from(document.querySelectorAll('input[name="style"]:checked')).map(cb => cb.value);
+
+            const templates = document.querySelectorAll('.template-card');
+            let visibleCount = 0;
+
+            templates.forEach(template => {
+                const photo = template.dataset.photo;
+                const columns = template.dataset.columns;
+                const style = template.dataset.style;
+
+                const photoMatch = photoFilter === 'all' || photoFilter === photo;
+                const columnsMatch = columnsFilter === 'all' || columnsFilter === columns;
+                const styleMatch = styleFilters.length === 0 || styleFilters.includes(style);
+
+                if (photoMatch && columnsMatch && styleMatch) {
+                    template.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    template.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                const grid = document.getElementById('templatesGrid');
+                if (!document.querySelector('.no-templates')) {
+                    const noResults = document.createElement('div');
+                    noResults.className = 'no-templates';
+                    noResults.innerHTML = '<h3>😕 No templates match your filters</h3><p>Try adjusting your filter criteria</p>';
+                    grid.appendChild(noResults);
+                }
+            } else {
+                const noResults = document.querySelector('.no-templates');
+                if (noResults) noResults.remove();
+            }
+        }
+
+        // Add event listeners to all filters
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', filterTemplates);
+        });
+
+        // Add active class to filter options
+        document.querySelectorAll('.filter-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const input = this.querySelector('input');
+                if (input.type === 'radio') {
+                    this.closest('.filter-options').querySelectorAll('.filter-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                } else {
+                    this.classList.toggle('active', input.checked);
+                }
+            });
+        });
+
+        function selectTemplate(templateId) {
+            const color = selectedColors[templateId] || '#2c3e50';
+            window.location.href = `/fill-information?template_id=${templateId}&color=${encodeURIComponent(color)}`;
+        }
+
+        // Set initial active states
+        document.querySelectorAll('.filter-option input:checked').forEach(input => {
+            input.closest('.filter-option').classList.add('active');
+        });
+    </script>
+</body>
+</html>

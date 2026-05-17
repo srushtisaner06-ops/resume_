@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f6f8fb;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #000;
+    color: #fff;
+    padding: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #ccc;
+    padding: 12px;
+    margin: 8px 0;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.logo {
+    color: white;
+    margin-bottom: 30px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.intro h1 {
+    font-size: 36px;
+}
+
+.samples img {
+    width: 180px;
+    margin: 10px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.dashboard {
+    display: flex;
+    padding: 30px;
+}
+
+.preview {
+    flex: 2;
+    background: white;
+    margin-right: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.stats {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    background: #eee;
+    border-radius: 20px;
+}
+
+.progress {
+    background: #4caf50;
+    color: white;
+    padding: 5px;
+    border-radius: 20px;
+}

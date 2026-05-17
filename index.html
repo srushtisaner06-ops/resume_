@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">ResumeAI</h2>
+        <a href="/experience"><i class="fa fa-file"></i> Create New Resume</a>
+        <a href="/analyzer"><i class="fa fa-search"></i> Analyze My Resume</a>
+        <a href="/video-upload"><i class="fa fa-video"></i> Intro Video</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="intro">
+            <h1>Build Smart. Get Hired Faster.</h1>
+            <p>
+                An AI-powered resume builder and analyzer that helps you create
+                professional resumes, analyze strengths, and improve ATS scores.
+            </p>
+        </section>
+
+        <section class="samples">
+            <img src="{{ url_for('static', filename='images/resume1.png') }}">
+            <img src="{{ url_for('static', filename='images/resume2.png') }}">
+            <img src="{{ url_for('static', filename='images/resume3.png') }}">
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>
